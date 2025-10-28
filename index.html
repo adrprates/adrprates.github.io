@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adriano Prates - Desenvolvedor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --bg-color: #0D1117;
+            --primary-color: #00BFFF;
+            --secondary-color: #00F5D4;
+            --text-color: #F0F6FC;
+            --secondary-text-color: #8B949E;
+            --card-bg-color: #161B22;
+            --border-color: #30363d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--secondary-text-color);
+            max-width: 600px;
+            margin: 0 auto 4rem auto;
+        }
+
+        /* NAVBAR */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--secondary-text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .social-links a {
+            color: var(--secondary-text-color);
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* HERO */
+        #inicio {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            padding: 150px 0 100px 0;
+        }
+
+        .hero-about-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 4rem;
+        }
+
+        .hero-text-column {
+            flex: 2;
+            max-width: 65%;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--secondary-text-color);
+            margin-top: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-subtitle .typing-text {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 0;
+            padding: 12px 30px;
+            background-image: linear-gradient(145deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+        }
+
+        /* SOBRE */
+        .about-column {
+            flex: 1;
+            padding: 20px;
+            background-color: var(--card-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .about-title-small {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-column .about-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-text-small p {
+            font-size: 0.95rem;
+            color: var(--secondary-text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-cta {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .about-cta:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* PROJETOS */
+        .swiper {
+            width: 100%;
+            padding-bottom: 60px;
+        }
+
+        .swiper-slide {
+            position: relative;
+            background-size: cover;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 8px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary-color) !important;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-align: center;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card-icon i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .github-link {
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .github-link i {
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease, padding 0.5s ease;
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            padding: 0 40px;
+            margin-top: 1rem;
+        }
+
+        .project-details.visible {
+            max-height: 1000px;
+            padding: 40px;
+            border-color: var(--border-color);
+        }
+
+        .details-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background-color: rgba(0,191,255,0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            background-color: var(--card-bg-color);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 992px) {
+            .hero-about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text-column {
+                max-width: 100%;
+            }
+
+            .about-column {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="#inicio" class="nav-logo">Adriano Prates<span>.</span></a>
+        <div class="nav-menu">
+            <ul class="nav-list">
+                <li><a href="#inicio" class="nav-link active">Início</a></li>
+                <li><a href="#projetos" class="nav-link">Projetos</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="mailto:adrianopratessouza@gmail.com"><i class='bx bxs-envelope'></i></a>
+                <a href="https://github.com/adrprates" target="_blank"><i class='bx bxl-github'></i></a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section id="inicio">
+        <div class="container hero-about-container">
+            <div class="hero-text-column">
+                <h1 class="hero-title">Transformando Ideias em<br>Experiências Digitais</h1>
+                <h2 class="hero-subtitle">Eu desenvolvo aplicações <span class="typing-text"></span></h2>
+                <a href="#projetos" class="hero-cta">Ver Projetos</a>
+            </div>
+            <div class="about-column">
+                <h3 class="about-title-small">Quem Eu Sou?</h3>
+                <img src="./images/perfil.jpeg" alt="Foto de Adriano" class="about-image">
+                <div class="about-text-small">
+                    <p>👋 Olá! Sou o Adriano, estudante de Análise e Desenvolvimento de Sistemas no IFTM – Campus Patrocínio, atualmente no 6º período. Tenho interesse em desenvolvimento de software, resolução de problemas e aprendizado contínuo, sempre buscando escrever código limpo, eficiente e escalável, enquanto aprimoro minhas habilidades em front-end e back-end.</p>
+                </div>
+                <a href="#projetos" class="about-cta">Meus Projetos <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <div class="container">
+            <h2 class="section-title">Meus Projetos</h2>
+            <p class="section-subtitle">Uma seleção de projetos que demonstram minhas habilidades em design e desenvolvimento.</p>
+
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="./images/anime-finder.jpg" alt="Anime Finder">
+                        <div class="slide-caption">Anime Finder</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./images/zodiac-heuristic.jpg" alt="Zodiac Heuristic">
+                        <div class="slide-caption">Zodiac Heuristic</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./images/password-generator.png" alt="Password Generator">
+                        <div class="slide-caption">Password Generator</div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <p class="section-subtitle">Clique nos cards abaixo para visualizar os detalhes dos projetos 👇</p>
+
+
+            <div class="projects-grid">
+                <div class="project-card" data-target="p1">
+                    <div class="card-icon"><i class='bx bx-search-alt'></i></div>
+                    <h3 class="card-title">Anime Finder</h3>
+                    <p class="card-tech">Kotlin, XML, Android Studio</p>
+                    <a href="https://github.com/adrprates/anime-finder" target="_blank" class="github-link"><i class='bx bxl-github'></i> Ver no GitHub</a>
+                </div>
+
+                <div class="project-card" data-target="p2">
+                    <div class="card-icon"><i class='bx bx-analyse'></i></div>
+                    <h3 class="card-title">Zodiac Heuristic</h3>
+                    <p class="card-tech">JavaScript, Vite, A*</p>
+                    <a href="https://github.com/adrprates/zodiac-heuristic" target="_blank" class="github-link"><i class='bx bxl-github'></i> Ver no GitHub</a>
+                </div>
+
+                <div class="project-card" data-target="p3">
+                    <div class="card-icon"><i class='bx bx-key'></i></div>
+                    <h3 class="card-title">Password Generator</h3>
+                    <p class="card-tech">Kotlin, XML, Android Studio</p>
+                    <a href="https://github.com/adrprates/password-generator" target="_blank" class="github-link"><i class='bx bxl-github'></i> Ver no GitHub</a>
+                </div>
+            </div>
+
+            <div id="project-details-container">
+                <div class="project-details" id="p1">
+                    <h3 class="details-title">Anime Finder</h3>
+                    <p class="details-description">
+                        Aplicativo Android em Kotlin para pesquisar e explorar informações sobre animes, consumindo a Jikan API (MyAnimeList não oficial). Exibe sinopse, nota, episódios, gêneros, estúdios e datas de lançamento.
+                    </p>
+                    <ul>
+                        <li>Busca por nome ou gênero</li>
+                        <li>Exibe detalhes completos</li>
+                        <li>Mostra nota e status</li>
+                        <li>Imagens em alta qualidade com Glide</li>
+                        <li>Interface dark com destaque #00B2FF</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Kotlin</span>
+                        <span class="tech-tag">XML</span>
+                        <span class="tech-tag">Android Studio</span>
+                        <span class="tech-tag">Jikan API</span>
+                    </div>
+                    <a href="https://github.com/adrprates/anime-finder" target="_blank" class="github-link"><i class='bx bxl-github'></i> Repositório</a>
+                </div>
+
+                <div class="project-details" id="p2">
+                    <h3 class="details-title">Zodiac Heuristic</h3>
+                    <p class="details-description">
+                        Simulação de batalhas e caminhos usando o algoritmo A* em mapas CSV, com terrenos variados e estratégia de cavaleiros. Explora heurísticas, grafos ponderados e otimização gananciosa.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Vite</span>
+                        <span class="tech-tag">CSV</span>
+                        <span class="tech-tag">Heurística A*</span>
+                        <span class="tech-tag">Otimização</span>
+                    </div>
+                    <a href="https://github.com/adrprates/zodiac-heuristic" target="_blank" class="github-link"><i class='bx bxl-github'></i> Repositório</a>
+                </div>
+
+                <div class="project-details" id="p3">
+                    <h3 class="details-title">Password Generator</h3>
+                    <p class="details-description">
+                        Um gerador de senhas seguro e simples para Android, desenvolvido com Kotlin e XML. Permite criar senhas fortes com interface intuitiva.
+                    </p>
+                    <ul>
+                        <li>Gera senhas aleatórias seguras</li>
+                        <li>Personaliza tamanho e tipo de caracteres</li>
+                        <li>Interface limpa e intuitiva</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Kotlin</span>
+                        <span class="tech-tag">XML</span>
+                        <span class="tech-tag">Android Studio</span>
+                    </div>
+                    <a href="https://github.com/adrprates/password-generator" target="_blank" class="github-link"><i class='bx bxl-github'></i> Repositório</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2025 Adriano Prates. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Carrossel automático
+    const swiper = new Swiper('.swiper', {
+        loop: true,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+    });
+
+    // Mostrar detalhes do projeto ao clicar
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectDetails = document.querySelectorAll('.project-details');
+
+    projectCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const targetId = card.getAttribute('data-target');
+            projectDetails.forEach(detail => {
+                if (detail.id === targetId) {
+                    detail.classList.toggle('visible');
+                } else {
+                    detail.classList.remove('visible');
+                }
+            });
+        });
+    });
+
+    // Efeito de digitação
+    const typing = document.querySelector('.typing-text');
+    const words = ["Android", "Web", "Full Stack"];
+    let i = 0, j = 0, isDeleting = false;
+
+    function type() {
+        const current = words[i];
+        typing.textContent = current.substring(0, j);
+        if (!isDeleting && j < current.length) j++;
+        else if (isDeleting && j > 0) j--;
+        else {
+            isDeleting = !isDeleting;
+            if (!isDeleting) i = (i + 1) % words.length;
+        }
+        setTimeout(type, isDeleting ? 80 : 120);
+    }
+    type();
+</script>
+
+</body>
+</html>
